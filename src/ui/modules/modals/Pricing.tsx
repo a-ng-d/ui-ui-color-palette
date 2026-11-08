@@ -161,6 +161,11 @@ export default class Pricing extends PureComponent<PricingProps, PricingState> {
     })
   }
 
+  getCtaLabel = (plan: 'week' | 'month' | 'year' | 'lifetime') =>
+    this.props.userSession.connectionStatus === 'UNCONNECTED'
+      ? this.props.t('user.signIn')
+      : this.props.t(`pricing.pro.ctas.${plan}`)
+
   getOffer = (productId: string) => getActiveOffer(this.state.offers, productId)
 
   getLocalizedPrice = (productId: string, fallback: string) => {
@@ -276,7 +281,7 @@ export default class Pricing extends PureComponent<PricingProps, PricingState> {
         actions={
           <Button
             type="primary"
-            label={this.props.t('pricing.pro.ctas.week')}
+            label={this.getCtaLabel('week')}
             isLoading={this.state.isSigningIn}
             action={(e: MouseEvent<HTMLButtonElement>) => {
               e.stopPropagation()
@@ -346,7 +351,7 @@ export default class Pricing extends PureComponent<PricingProps, PricingState> {
         actions={
           <Button
             type="primary"
-            label={this.props.t('pricing.pro.ctas.month')}
+            label={this.getCtaLabel('month')}
             isLoading={this.state.isSigningIn}
             action={(e: MouseEvent<HTMLButtonElement>) => {
               e.stopPropagation()
@@ -416,7 +421,7 @@ export default class Pricing extends PureComponent<PricingProps, PricingState> {
         actions={
           <Button
             type="primary"
-            label={this.props.t('pricing.pro.ctas.year')}
+            label={this.getCtaLabel('year')}
             isLoading={this.state.isSigningIn}
             action={(e: MouseEvent<HTMLButtonElement>) => {
               e.stopPropagation()
@@ -486,7 +491,7 @@ export default class Pricing extends PureComponent<PricingProps, PricingState> {
         actions={
           <Button
             type="primary"
-            label={this.props.t('pricing.pro.ctas.lifetime')}
+            label={this.getCtaLabel('lifetime')}
             isLoading={this.state.isSigningIn}
             action={(e: MouseEvent<HTMLButtonElement>) => {
               e.stopPropagation()
