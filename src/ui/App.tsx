@@ -1013,7 +1013,9 @@ class App extends Component<AppProps, AppState> {
         this.state.editor
       ).map((plan) => plan.productId)
     )
-    return offer ? (offer.discountCode ?? offer.eventName) : undefined
+    return offer
+      ? `${offer.discountCode ?? offer.eventName} · −${offer.percentOff}%`
+      : undefined
   }
 
   // Render
