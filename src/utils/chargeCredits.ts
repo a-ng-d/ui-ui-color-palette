@@ -10,8 +10,6 @@ export interface CreditTracking {
   consent: boolean
 }
 
-// Deducts a metered cost from the balance (never below 0) and tracks the
-// moment the balance runs out: once, on the run that empties it.
 export const chargeCredits = (
   cost: number,
   feature: string,
