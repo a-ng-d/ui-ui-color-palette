@@ -186,3 +186,9 @@ export interface PricingEvent {
 export interface LanguageEvent {
   lang: Language
 }
+
+export interface CreditEvent {
+  type: 'EXHAUSTED'
+  feature: string
+  cost: number
+}

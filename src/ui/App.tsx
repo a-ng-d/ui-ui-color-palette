@@ -19,6 +19,7 @@ import isValidPaletteConfiguration from '../utils/isValidPaletteConfiguration'
 import { resolveIsCompact, resolveIsMobile } from '../utils/isCompact'
 import { getPortalTarget } from '../utils/getPortalTarget'
 import computeMeteredCost from '../utils/computeMeteredCost'
+import { chargeCredits } from '../utils/chargeCredits'
 import { UserSession } from '../types/user'
 import { Language } from '../types/translations'
 import { Offer } from '../types/offers'
@@ -676,8 +677,18 @@ class App extends Component<AppProps, AppState> {
           this.state.planStatus
         )
 
+        const tracking = {
+          isMixpanelEnabled: this.props.config.env.isMixpanelEnabled,
+          userSessionId: this.state.userSession.userId,
+          userIdentityId: this.state.userIdentity.id,
+          planStatus: this.state.planStatus,
+          consent:
+            this.state.userConsent.find((consent) => consent.id === 'mixpanel')
+              ?.isConsented ?? false,
+        }
+
         if (isCreditsEnabled)
-          $creditsCount.set(Math.max(0, $creditsCount.get() - cost))
+          chargeCredits(cost, pendingRun?.feature ?? action, tracking)
 
         if (pendingRun)
           trackActionEvent(

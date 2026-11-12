@@ -2,6 +2,7 @@ import { ConsentConfiguration } from '@unoff/ui'
 import {
   ActionEvent,
   ColorThemeEvent,
+  CreditEvent,
   ExportEvent,
   ImportEvent,
   LanguageEvent,
@@ -379,6 +380,32 @@ export const trackActionEvent = (
       ...(options.creditsCharged !== undefined && {
         CreditsCharged: options.creditsCharged,
       }),
+    })
+
+  if (id === '') return
+  if (mixpanel) mixpanel.identify(id)
+}
+
+export const trackCreditEvent = (
+  isEnabled: boolean,
+  userSessionId: string,
+  userIdentityId: string,
+  planStatus: PlanStatus,
+  consent: boolean,
+  options: CreditEvent
+) => {
+  const mixpanel = getMixpanel()
+  const id = getOptimizedUserId(userSessionId, userIdentityId)
+
+  if (!consent || !isEnabled) return
+  if (mixpanel)
+    mixpanel.track('Credits Updated', {
+      Env: getMixpanelEnv(),
+      Editor: getEditor(),
+      Plan: planStatus,
+      Type: options.type,
+      Feature: options.feature,
+      Cost: options.cost,
     })
 
   if (id === '') return

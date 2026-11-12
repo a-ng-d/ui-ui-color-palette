@@ -34,9 +34,9 @@ import {
   computeMeteredCost,
   estimateMeteredCost,
 } from '../../utils/computeMeteredCost'
+import { chargeCredits, CreditTracking } from '../../utils/chargeCredits'
 import { BaseProps, Editor, PlanStatus, Service } from '../../types/app'
 import { $palette } from '../../stores/palette'
-import { $creditsCount } from '../../stores/credits'
 import {
   trackActionEvent,
   trackImportEvent,
@@ -183,6 +183,18 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
     }
   }
 
+  private get creditTracking(): CreditTracking {
+    return {
+      isMixpanelEnabled: this.props.config.env.isMixpanelEnabled,
+      userSessionId: this.props.userSession.userId,
+      userIdentityId: this.props.userIdentity.id,
+      planStatus: this.props.planStatus,
+      consent:
+        this.props.userConsent.find((consent) => consent.id === 'mixpanel')
+          ?.isConsented ?? false,
+    }
+  }
+
   estimate = (): number =>
     estimateMeteredCost(
       this.props.config.plan.meters.aiColorsGenerate,
@@ -239,7 +251,7 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
       )
 
       if (shouldCharge)
-        $creditsCount.set(Math.max(0, $creditsCount.get() - cost))
+        chargeCredits(cost, 'AI_COLORS_GENERATE', this.creditTracking)
     } catch (error) {
       console.error(error)
       this.setState({
