@@ -58,6 +58,7 @@ interface PreviewProps
   textColorsTheme: TextColorsThemeConfiguration<'HEX'>
   selectedShade?: { colorIndex: number; shadeIndex: number } | null
   themeOptions: Array<DropdownOption>
+  isReadOnly?: boolean
   onResetSourceColors?: () => void
   onAddColor?: () => void
   onAddStop?: () => void
@@ -99,6 +100,7 @@ export default class Preview extends PureComponent<PreviewProps, PreviewState> {
   static defaultProps = {
     sourceColors: [],
     scale: {},
+    isReadOnly: false,
   }
 
   constructor(props: PreviewProps) {
@@ -222,6 +224,8 @@ export default class Preview extends PureComponent<PreviewProps, PreviewState> {
   colorSettingsHandler = (
     e: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLLIElement>
   ) => {
+    if (this.props.isReadOnly) return
+
     const lockSourceColors = () => {
       this.palette.setKey('areSourceColorsLocked', true)
 

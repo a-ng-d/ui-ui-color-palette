@@ -31,6 +31,7 @@ interface SettingsControlsProps
   areSourceColorsLocked: LockedSourceColorsConfiguration
   themes: Array<ThemeConfiguration>
   themeOptions: Array<DropdownOption>
+  isReadOnly?: boolean
   colorSpace: ColorSpaceConfiguration
   onAddColor?: () => void
   onAddStop?: () => void
@@ -162,6 +163,7 @@ export default class SettingsControls extends PureComponent<SettingsControlsProp
       >
         <Feature
           isActive={
+            !this.props.isReadOnly &&
             this.features.SETTINGS_COLOR_SPACE.isActive() &&
             this.props.mode === 'EDIT' &&
             !this.props.isCompact
@@ -414,6 +416,7 @@ export default class SettingsControls extends PureComponent<SettingsControlsProp
         </Feature>
         <Feature
           isActive={
+            !this.props.isReadOnly &&
             this.features.PREVIEW_LOCK_SOURCE_COLORS.isActive() &&
             this.props.mode === 'EDIT'
           }
@@ -474,7 +477,9 @@ export default class SettingsControls extends PureComponent<SettingsControlsProp
             isAlwaysExpanded
           />
         </Feature>
-        <Feature isActive={this.props.mode === 'EDIT'}>
+        <Feature
+          isActive={this.props.mode === 'EDIT' && !this.props.isReadOnly}
+        >
           <Menu
             type="PRIMARY"
             label={this.props.t('preview.actions.insert')}

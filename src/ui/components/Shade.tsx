@@ -55,6 +55,7 @@ interface ShadeProps extends BaseProps, WithConfigProps, WithTranslationProps {
   }>
   isDialogOpen?: boolean
   isSelected?: boolean
+  isReadOnly?: boolean
   onOpenReport?: (data: {
     sourceColor: SourceColorConfiguration | ColorConfiguration
     actualBackground: HexModel
@@ -196,7 +197,7 @@ export default class Shade extends PureComponent<ShadeProps, ShadeState> {
         this.setState({ isCopied: false })
       }, 2000)
 
-      if (shouldNotify)
+      if (shouldNotify && !this.props.isReadOnly)
         sendPluginMessage(
           {
             pluginMessage: {
@@ -225,18 +226,19 @@ export default class Shade extends PureComponent<ShadeProps, ShadeState> {
       )
     } catch (error) {
       console.error(error)
-      sendPluginMessage(
-        {
-          pluginMessage: {
-            type: 'POST_MESSAGE',
-            data: {
-              type: 'WARNING',
-              message: this.props.t('warning.uncopiedCode'),
+      if (!this.props.isReadOnly)
+        sendPluginMessage(
+          {
+            pluginMessage: {
+              type: 'POST_MESSAGE',
+              data: {
+                type: 'WARNING',
+                message: this.props.t('warning.uncopiedCode'),
+              },
             },
           },
-        },
-        '*'
-      )
+          '*'
+        )
     }
   }
 
@@ -257,7 +259,7 @@ export default class Shade extends PureComponent<ShadeProps, ShadeState> {
 
   onCompactCopy = (e: Event) => {
     if ((e.target as HTMLElement).closest('.preview__cell__actions')) return
-    if (this.features.PREVIEW_SHADE_HEX.isBlocked())
+    if (this.features.PREVIEW_SHADE_HEX.isBlocked() && !this.props.isReadOnly)
       return this.requestHexUpgrade()
     this.onCopyHex(true)
   }
@@ -750,9 +752,8 @@ export default class Shade extends PureComponent<ShadeProps, ShadeState> {
                 {canCopyOnClick && (
                   <span className="preview__cell__tooltip__hint">
                     {this.props.t('preview.actions.copyHexOnClick')}
-                    {this.features.PREVIEW_SHADE_HEX.isBlocked() && (
-                      <Chip>Pro</Chip>
-                    )}
+                    {this.features.PREVIEW_SHADE_HEX.isBlocked() &&
+                      !this.props.isReadOnly && <Chip>Pro</Chip>}
                   </span>
                 )}
               </div>
@@ -780,7 +781,10 @@ export default class Shade extends PureComponent<ShadeProps, ShadeState> {
                   label: this.props.t('preview.actions.copyHex'),
                   pin: 'TOP',
                 }}
-                isBlocked={this.features.PREVIEW_SHADE_HEX.isBlocked()}
+                isBlocked={
+                  this.features.PREVIEW_SHADE_HEX.isBlocked() &&
+                  !this.props.isReadOnly
+                }
                 isNew={this.features.PREVIEW_SHADE_HEX.isNew()}
                 onBlock={this.requestHexUpgrade}
                 action={() => this.onCopyHex()}

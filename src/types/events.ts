@@ -164,6 +164,7 @@ export interface ActionEvent {
   stops?: number
   units?: number
   creditsCharged?: number
+  source?: 'EMBED'
 }
 
 export interface TourEvent {
