@@ -27,7 +27,6 @@ interface ScoresControlsProps
   isAPCADisplayed: boolean
   isWCAGIntervalDisplayed: boolean
   isAPCAIntervalDisplayed: boolean
-  isReadOnly?: boolean
   scoreFilters: {
     lightWCAG: ScoreFilterStatus
     lightAPCA: ScoreFilterStatus
@@ -148,7 +147,6 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                 isActive: this.features.PREVIEW_SCORES_WCAG_SCORE.isActive(),
                 isBlocked:
                   this.features.PREVIEW_SCORES_WCAG_SCORE.isBlocked() &&
-                  !this.props.isReadOnly &&
                   !this.displayHandler().includes('ENABLE_WCAG_SCORE'),
                 isNew: this.features.PREVIEW_SCORES_WCAG_SCORE.isNew(),
                 onBlock: () => {
@@ -205,7 +203,6 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                 isActive: this.features.PREVIEW_SCORES_APCA_SCORE.isActive(),
                 isBlocked:
                   this.features.PREVIEW_SCORES_APCA_SCORE.isBlocked() &&
-                  !this.props.isReadOnly &&
                   !this.displayHandler().includes('ENABLE_APCA_SCORE'),
                 isNew: this.features.PREVIEW_SCORES_APCA_SCORE.isNew(),
                 onBlock: () => {
@@ -268,7 +265,6 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                 isActive: this.features.PREVIEW_SCORES_WCAG_INTERVAL.isActive(),
                 isBlocked:
                   this.features.PREVIEW_SCORES_WCAG_INTERVAL.isBlocked() &&
-                  !this.props.isReadOnly &&
                   !this.displayHandler().includes('ENABLE_WCAG_INTERVAL'),
                 isNew: this.features.PREVIEW_SCORES_WCAG_INTERVAL.isNew(),
                 onBlock: () => {
@@ -327,7 +323,6 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                 isActive: this.features.PREVIEW_SCORES_APCA_INTERVAL.isActive(),
                 isBlocked:
                   this.features.PREVIEW_SCORES_APCA_INTERVAL.isBlocked() &&
-                  !this.props.isReadOnly &&
                   !this.displayHandler().includes('ENABLE_APCA_INTERVAL'),
                 isNew: this.features.PREVIEW_SCORES_APCA_INTERVAL.isNew(),
                 onBlock: () => {
@@ -386,9 +381,7 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
               label: this.props.t('preview.actions.displayScores'),
               pin: 'TOP',
             }}
-            isBlocked={
-              this.features.PREVIEW_SCORES.isBlocked() && !this.props.isReadOnly
-            }
+            isBlocked={this.features.PREVIEW_SCORES.isBlocked()}
             isNew={this.features.PREVIEW_SCORES.isNew()}
             onBlock={() => {
               const isTrial =
@@ -408,11 +401,7 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
             }}
           />
         </Feature>
-        <Feature
-          isActive={
-            this.features.PREVIEW_SCORES.isActive() && !this.props.isReadOnly
-          }
-        >
+        <Feature isActive={this.features.PREVIEW_SCORES.isActive()}>
           <Menu
             id="score-filter"
             type="ICON"
@@ -440,9 +429,7 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                     value: 'LIGHT_WCAG_PASS',
                     type: 'OPTION',
                     isActive: this.features.PREVIEW_FILTER_PASS.isActive(),
-                    isBlocked:
-                      this.features.PREVIEW_FILTER_PASS.isBlocked() &&
-                      !this.props.isReadOnly,
+                    isBlocked: this.features.PREVIEW_FILTER_PASS.isBlocked(),
                     isNew: this.features.PREVIEW_FILTER_PASS.isNew(),
                     onBlock: () => {
                       const isTrial =
@@ -469,9 +456,7 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                     value: 'LIGHT_WCAG_FAIL',
                     type: 'OPTION',
                     isActive: this.features.PREVIEW_FILTER_FAIL.isActive(),
-                    isBlocked:
-                      this.features.PREVIEW_FILTER_FAIL.isBlocked() &&
-                      !this.props.isReadOnly,
+                    isBlocked: this.features.PREVIEW_FILTER_FAIL.isBlocked(),
                     isNew: this.features.PREVIEW_FILTER_FAIL.isNew(),
                     onBlock: () => {
                       const isTrial =
@@ -513,9 +498,7 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                     value: 'DARK_WCAG_PASS',
                     type: 'OPTION',
                     isActive: this.features.PREVIEW_FILTER_PASS.isActive(),
-                    isBlocked:
-                      this.features.PREVIEW_FILTER_PASS.isBlocked() &&
-                      !this.props.isReadOnly,
+                    isBlocked: this.features.PREVIEW_FILTER_PASS.isBlocked(),
                     isNew: this.features.PREVIEW_FILTER_PASS.isNew(),
                     onBlock: () => {
                       const isTrial =
@@ -542,9 +525,7 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                     value: 'DARK_WCAG_FAIL',
                     type: 'OPTION',
                     isActive: this.features.PREVIEW_FILTER_FAIL.isActive(),
-                    isBlocked:
-                      this.features.PREVIEW_FILTER_FAIL.isBlocked() &&
-                      !this.props.isReadOnly,
+                    isBlocked: this.features.PREVIEW_FILTER_FAIL.isBlocked(),
                     isNew: this.features.PREVIEW_FILTER_FAIL.isNew(),
                     onBlock: () => {
                       const isTrial =
@@ -593,9 +574,7 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                     value: 'LIGHT_APCA_PASS',
                     type: 'OPTION',
                     isActive: this.features.PREVIEW_FILTER_PASS.isActive(),
-                    isBlocked:
-                      this.features.PREVIEW_FILTER_PASS.isBlocked() &&
-                      !this.props.isReadOnly,
+                    isBlocked: this.features.PREVIEW_FILTER_PASS.isBlocked(),
                     isNew: this.features.PREVIEW_FILTER_PASS.isNew(),
                     onBlock: () => {
                       const isTrial =
@@ -622,9 +601,7 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                     value: 'LIGHT_APCA_FAIL',
                     type: 'OPTION',
                     isActive: this.features.PREVIEW_FILTER_FAIL.isActive(),
-                    isBlocked:
-                      this.features.PREVIEW_FILTER_FAIL.isBlocked() &&
-                      !this.props.isReadOnly,
+                    isBlocked: this.features.PREVIEW_FILTER_FAIL.isBlocked(),
                     isNew: this.features.PREVIEW_FILTER_FAIL.isNew(),
                     onBlock: () => {
                       const isTrial =
@@ -666,9 +643,7 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                     value: 'DARK_APCA_PASS',
                     type: 'OPTION',
                     isActive: this.features.PREVIEW_FILTER_PASS.isActive(),
-                    isBlocked:
-                      this.features.PREVIEW_FILTER_PASS.isBlocked() &&
-                      !this.props.isReadOnly,
+                    isBlocked: this.features.PREVIEW_FILTER_PASS.isBlocked(),
                     isNew: this.features.PREVIEW_FILTER_PASS.isNew(),
                     onBlock: () => {
                       const isTrial =
@@ -695,9 +670,7 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
                     value: 'DARK_APCA_FAIL',
                     type: 'OPTION',
                     isActive: this.features.PREVIEW_FILTER_FAIL.isActive(),
-                    isBlocked:
-                      this.features.PREVIEW_FILTER_FAIL.isBlocked() &&
-                      !this.props.isReadOnly,
+                    isBlocked: this.features.PREVIEW_FILTER_FAIL.isBlocked(),
                     isNew: this.features.PREVIEW_FILTER_FAIL.isNew(),
                     onBlock: () => {
                       const isTrial =
@@ -746,9 +719,7 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
               label: this.props.t('preview.actions.filterScores'),
               pin: 'TOP',
             }}
-            isBlocked={
-              this.features.PREVIEW_SCORES.isBlocked() && !this.props.isReadOnly
-            }
+            isBlocked={this.features.PREVIEW_SCORES.isBlocked()}
             isNew={this.isFiltersEnabled()}
             onBlock={() => {
               const isTrial =

@@ -16,7 +16,6 @@ interface SourceProps extends BaseProps, WithConfigProps, WithTranslationProps {
   name: string
   color: RgbModel
   isTransparent: boolean
-  isReadOnly?: boolean
   onJumpToColor: MouseEventHandler<HTMLDivElement>
 }
 
@@ -101,7 +100,6 @@ export default class Source extends PureComponent<SourceProps, SourceState> {
           <div className="preview__cell__actions">
             <Feature
               isActive={
-                !this.props.isReadOnly &&
                 this.features.PREVIEW_SOURCE_JUMP.isActive() &&
                 this.props.mode === 'EDIT'
               }
