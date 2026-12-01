@@ -26,7 +26,6 @@ import {
   ExtractOfBaseConfiguration,
   EasingConfiguration,
   makeDefaultShift,
-  normalizeShift,
 } from '@yelbolt/engine-ui-color-palette'
 import { doScale, FeatureStatus } from '@unoff/utils'
 import OpenPalette from '../subservices/OpenPalette'
@@ -36,6 +35,7 @@ import { WithTranslationProps } from '../components/WithTranslation'
 import { WithConfigProps } from '../components/WithConfig'
 import Feature from '../components/Feature'
 import { AppState } from '../App'
+import { toPaletteStore } from '../../utils/toPaletteStore'
 import { sendPluginMessage } from '../../utils/pluginMessage'
 import { getClosestColorName } from '../../utils/colorNameHelper'
 import { PluginMessageData } from '../../types/messages'
@@ -481,46 +481,12 @@ export default class ManagePalette extends PureComponent<
     themes: Array<ThemeConfiguration>
     meta: MetaConfiguration
   }) => {
-    const theme: ThemeConfiguration | undefined = palette.themes.find(
-      (theme: ThemeConfiguration) => theme.isEnabled
-    )
     const isNewPalette = palette.meta.id !== (this.palette.get().id as string)
 
     flush()
 
     suppressHistory(() => {
-      this.palette.set({
-        ...this.palette.get(),
-        id: palette.meta.id,
-        name: palette.base.name,
-        description: palette.base.description,
-        preset: palette.base.preset,
-        scale: theme?.scale ?? {},
-        shift: {
-          chroma: normalizeShift(palette.base.shift?.chroma, 'CHROMA'),
-          hue: normalizeShift(palette.base.shift?.hue, 'HUE'),
-        },
-        areSourceColorsLocked: palette.base.areSourceColorsLocked,
-        colors: palette.base.colors.map((color) => ({
-          ...color,
-          hue: {
-            ...color.hue,
-            shift: normalizeShift(color.hue?.shift, 'HUE'),
-          },
-          chroma: {
-            ...color.chroma,
-            shift: normalizeShift(color.chroma?.shift, 'CHROMA'),
-          },
-        })),
-        colorSpace: palette.base.colorSpace,
-        visionSimulationMode: theme?.visionSimulationMode ?? 'NONE',
-        algorithmVersion: palette.base.algorithmVersion,
-        textColorsTheme: theme?.textColorsTheme ?? {
-          lightColor: '#FFFFFF',
-          darkColor: '#000000',
-        },
-        view: (palette.base.view as ViewConfiguration) ?? 'PALETTE',
-      })
+      this.palette.set(toPaletteStore(palette))
       if (isNewPalette) $themes.set(palette.themes)
       else {
         const current = $themes.get()
