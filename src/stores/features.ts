@@ -3016,6 +3016,17 @@ export const featuresScheme: Array<Feature<Service>> = [
     availabilityForEditors: ['web'],
   },
   {
+    name: 'EMBED_LINK',
+    description: 'Copies a read-only embed link to the palette',
+    isActive: true,
+    isPro: false,
+    isNew: false,
+    type: 'ACTION',
+    availabilityForServices: ['MANAGE'],
+    proForServices: ['MANAGE'],
+    availabilityForEditors: ['web'],
+  },
+  {
     name: 'FEEDBACK_LINK',
     description: 'Opens the feedback form for the palette',
     isActive: true,

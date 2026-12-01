@@ -401,7 +401,13 @@ export default class ScoresControls extends PureComponent<ScoresControlsProps> {
             }}
           />
         </Feature>
-        <Feature isActive={this.features.PREVIEW_SCORES.isActive()}>
+        <Feature
+          isActive={
+            this.features.PREVIEW_SCORES.isActive() &&
+            (this.features.PREVIEW_FILTER_PASS.isActive() ||
+              this.features.PREVIEW_FILTER_FAIL.isActive())
+          }
+        >
           <Menu
             id="score-filter"
             type="ICON"

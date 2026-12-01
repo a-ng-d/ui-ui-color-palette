@@ -77,6 +77,7 @@
     "addToLocal": "Ajouter en local",
     "addToSource": "Ajouter aux sources",
     "copyPaletteLink": "Copier le lien de la palette",
+    "copyEmbedLink": "Copier le lien d'intégration",
     "createPalette": "Nouvelle UI Color Palette",
     "duplicate": "Dupliquer",
     "export": "Exporter la palette en {format}",
@@ -93,6 +94,7 @@
     "pushUpdates": "Pousser les mises à jour vers le document",
     "redo": "Rétablir",
     "savePalette": "Sauvegarder cette UI Color Palette",
+    "sharePalette": "Partager la palette",
     "simulatePalette": "Simuler sur la sélection",
     "simulateSelectionHelper": "Applique les couleurs les plus proches de la palette sur les calques sélectionnés",
     "sourceColorsNumber": "{count, plural, one {1 couleur source} other {# couleurs sources} =0 {Aucune couleur source}}",
@@ -1403,6 +1405,11 @@
       "description": "Une plateforme d'analyse de premier plan pour suivre et comprendre les interactions utilisateur",
       "name": "Mixpanel"
     }
+  },
+  "view": {
+    "createFromPalette": "Créer à partir de cette palette",
+    "madeWith": "Créé avec UI Color Palette",
+    "unavailable": "Cette palette n'est pas disponible."
   },
   "warning": {
     "emptySelection": "Sélectionnez au moins un calque pour y simuler la palette",

@@ -76,6 +76,7 @@
   "actions": {
     "addToLocal": "添加到本地库",
     "addToSource": "添加到源颜色",
+    "copyEmbedLink": "复制嵌入链接",
     "copyPaletteLink": "复制调色板链接",
     "createPalette": "新建 UI Color Palette",
     "duplicate": "复制",
@@ -93,6 +94,7 @@
     "pushUpdates": "推送更新到文档",
     "redo": "重做",
     "savePalette": "保存 UI Color Palette",
+    "sharePalette": "分享调色板",
     "simulatePalette": "在所选内容上模拟",
     "simulateSelectionHelper": "将调色板中最接近的颜色应用到所选图层",
     "sourceColorsNumber": "{count, plural, one {1 个源颜色} other {# 个源颜色} =0 {无源颜色}}",
@@ -1403,6 +1405,11 @@
       "description": "用于跟踪和理解用户交互的顶级分析平台",
       "name": "Mixpanel"
     }
+  },
+  "view": {
+    "createFromPalette": "基于此调色板创建",
+    "madeWith": "使用 UI Color Palette 制作",
+    "unavailable": "此调色板不可用。"
   },
   "warning": {
     "emptySelection": "请至少选择一个图层来模拟调色板",

@@ -380,6 +380,7 @@ export const trackActionEvent = (
       ...(options.creditsCharged !== undefined && {
         CreditsCharged: options.creditsCharged,
       }),
+      ...(options.source !== undefined && { Source: options.source }),
     })
 
   if (id === '') return

@@ -267,6 +267,13 @@ export default class Actions extends PureComponent<ActionsProps, ActionsState> {
       currentService: service,
       currentEditor: editor,
     }),
+    EMBED_LINK: new FeatureStatus({
+      features: config.features,
+      featureName: 'EMBED_LINK',
+      planStatus: planStatus,
+      currentService: service,
+      currentEditor: editor,
+    }),
     FEEDBACK_LINK: new FeatureStatus({
       features: config.features,
       featureName: 'FEEDBACK_LINK',
@@ -666,7 +673,69 @@ export default class Actions extends PureComponent<ActionsProps, ActionsState> {
     return options
   }
 
+  copyLink = (type: 'COPY_SHARE_LINK' | 'COPY_EMBED_LINK') => {
+    this.setState({ isCopied: true })
+    setTimeout(() => {
+      this.setState({ isCopied: false })
+    }, 2000)
+
+    sendPluginMessage(
+      {
+        pluginMessage: {
+          type: type,
+          id: this.props.id,
+        },
+      },
+      '*'
+    )
+  }
+
+  shareOptionsHandler = (): Array<DropdownOption> => [
+    {
+      label: this.props.t('actions.copyPaletteLink'),
+      value: 'COPY_SHARE_LINK',
+      feature: 'SHARE_LINK',
+      type: 'OPTION',
+      isActive: this.features.SHARE_LINK.isActive(),
+      isBlocked: this.features.SHARE_LINK.isBlocked(),
+      isNew: this.features.SHARE_LINK.isNew(),
+      action: () => this.copyLink('COPY_SHARE_LINK'),
+    },
+    {
+      label: this.props.t('actions.copyEmbedLink'),
+      value: 'COPY_EMBED_LINK',
+      feature: 'EMBED_LINK',
+      type: 'OPTION',
+      isActive: this.features.EMBED_LINK.isActive(),
+      isBlocked: this.features.EMBED_LINK.isBlocked(),
+      isNew: this.features.EMBED_LINK.isNew(),
+      action: () => this.copyLink('COPY_EMBED_LINK'),
+    },
+  ]
+
   // Templates
+  ShareMenu = () => (
+    <Feature
+      isActive={
+        this.features.SHARE_LINK.isActive() ||
+        this.features.EMBED_LINK.isActive()
+      }
+    >
+      <Menu
+        id="share-palette"
+        type="ICON"
+        icon={this.state.isCopied ? 'check' : 'hyperlink'}
+        options={this.shareOptionsHandler()}
+        helper={{
+          label: this.props.t('actions.sharePalette'),
+          isSingleLine: true,
+        }}
+        alignment="BOTTOM_RIGHT"
+        isNew={this.features.EMBED_LINK.isNew()}
+      />
+    </Feature>
+  )
+
   Modes = () => {
     return (
       <SegmentedControl
@@ -912,32 +981,7 @@ export default class Actions extends PureComponent<ActionsProps, ActionsState> {
               </>
             )}
             <this.Modes />
-            <Feature isActive={this.features.SHARE_LINK.isActive()}>
-              <Button
-                type="icon"
-                icon={this.state.isCopied ? 'check' : 'hyperlink'}
-                feature="SHARE_LINK"
-                helper={{
-                  label: this.props.t('actions.copyPaletteLink'),
-                }}
-                action={() => {
-                  this.setState({ isCopied: true })
-                  setTimeout(() => {
-                    this.setState({ isCopied: false })
-                  }, 2000)
-
-                  sendPluginMessage(
-                    {
-                      pluginMessage: {
-                        type: 'COPY_SHARE_LINK',
-                        id: this.props.id,
-                      },
-                    },
-                    '*'
-                  )
-                }}
-              />
-            </Feature>
+            <this.ShareMenu />
             <Feature isActive={this.features.FEEDBACK_LINK.isActive()}>
               <Button
                 type="icon"
@@ -1006,32 +1050,7 @@ export default class Actions extends PureComponent<ActionsProps, ActionsState> {
             ])}
           >
             <this.Modes />
-            <Feature isActive={this.features.SHARE_LINK.isActive()}>
-              <Button
-                type="icon"
-                icon={this.state.isCopied ? 'check' : 'hyperlink'}
-                feature="SHARE_LINK"
-                helper={{
-                  label: this.props.t('actions.copyPaletteLink'),
-                }}
-                action={() => {
-                  this.setState({ isCopied: true })
-                  setTimeout(() => {
-                    this.setState({ isCopied: false })
-                  }, 2000)
-
-                  sendPluginMessage(
-                    {
-                      pluginMessage: {
-                        type: 'COPY_SHARE_LINK',
-                        id: this.props.id,
-                      },
-                    },
-                    '*'
-                  )
-                }}
-              />
-            </Feature>
+            <this.ShareMenu />
             <Feature isActive={this.features.FEEDBACK_LINK.isActive()}>
               <Button
                 type="icon"
@@ -1116,32 +1135,7 @@ export default class Actions extends PureComponent<ActionsProps, ActionsState> {
               </Button>
             </Feature>
             <this.Modes />
-            <Feature isActive={this.features.SHARE_LINK.isActive()}>
-              <Button
-                type="icon"
-                icon={this.state.isCopied ? 'check' : 'hyperlink'}
-                feature="SHARE_LINK"
-                helper={{
-                  label: this.props.t('actions.copyPaletteLink'),
-                }}
-                action={() => {
-                  this.setState({ isCopied: true })
-                  setTimeout(() => {
-                    this.setState({ isCopied: false })
-                  }, 2000)
-
-                  sendPluginMessage(
-                    {
-                      pluginMessage: {
-                        type: 'COPY_SHARE_LINK',
-                        id: this.props.id,
-                      },
-                    },
-                    '*'
-                  )
-                }}
-              />
-            </Feature>
+            <this.ShareMenu />
             <Feature isActive={this.features.FEEDBACK_LINK.isActive()}>
               <Button
                 type="icon"

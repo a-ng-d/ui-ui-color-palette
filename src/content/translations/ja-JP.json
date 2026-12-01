@@ -76,6 +76,7 @@
   "actions": {
     "addToLocal": "ローカルに追加",
     "addToSource": "ソースに追加",
+    "copyEmbedLink": "埋め込みリンクをコピー",
     "copyPaletteLink": "パレットのリンクをコピー",
     "createPalette": "新しいUI Color Palette",
     "duplicate": "複製",
@@ -93,6 +94,7 @@
     "pushUpdates": "ドキュメントに更新を送信",
     "redo": "やり直す",
     "savePalette": "UI Color Paletteを保存",
+    "sharePalette": "パレットを共有",
     "simulatePalette": "選択範囲でシミュレート",
     "simulateSelectionHelper": "選択したレイヤーにパレットの最も近いカラーを適用します",
     "sourceColorsNumber": "{count, plural, one {ソースカラー1色} other {ソースカラー#色} =0 {ソースカラーなし}}",
@@ -1403,6 +1405,11 @@
       "description": "ユーザーのインタラクションを追跡・分析する主要なアナリティクスプラットフォーム",
       "name": "Mixpanel"
     }
+  },
+  "view": {
+    "createFromPalette": "このパレットから作成",
+    "madeWith": "UI Color Palette で作成",
+    "unavailable": "このパレットは利用できません。"
   },
   "warning": {
     "emptySelection": "パレットをシミュレートするレイヤーを1つ以上選択してください",

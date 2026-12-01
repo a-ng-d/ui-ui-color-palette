@@ -76,6 +76,7 @@
   "actions": {
     "addToLocal": "로컬에 추가",
     "addToSource": "소스에 추가",
+    "copyEmbedLink": "임베드 링크 복사",
     "copyPaletteLink": "팔레트 링크 복사",
     "createPalette": "새 UI Color Palette",
     "duplicate": "복제",
@@ -93,6 +94,7 @@
     "pushUpdates": "문서에 업데이트 전송",
     "redo": "다시 실행",
     "savePalette": "UI Color Palette 저장",
+    "sharePalette": "팔레트 공유",
     "simulatePalette": "선택 항목에 시뮬레이션",
     "simulateSelectionHelper": "선택한 레이어에 팔레트에서 가장 가까운 색상을 적용합니다",
     "sourceColorsNumber": "{count, plural, one {소스 색상 1개} other {소스 색상 #개} =0 {소스 색상 없음}}",
@@ -1403,6 +1405,11 @@
       "description": "사용자 상호작용을 추적하고 이해하는 주요 분석 플랫폼",
       "name": "Mixpanel"
     }
+  },
+  "view": {
+    "createFromPalette": "이 팔레트로 만들기",
+    "madeWith": "UI Color Palette로 제작",
+    "unavailable": "이 팔레트를 사용할 수 없습니다."
   },
   "warning": {
     "emptySelection": "팔레트를 시뮬레이션할 레이어를 하나 이상 선택하세요",

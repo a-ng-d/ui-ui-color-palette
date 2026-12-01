@@ -77,6 +77,7 @@
     "addToLocal": "Add to local",
     "addToSource": "Add to source",
     "copyPaletteLink": "Copy palette link",
+    "copyEmbedLink": "Copy embed link",
     "createPalette": "New UI Color Palette",
     "duplicate": "Duplicate",
     "export": "Export palette as {format}",
@@ -93,6 +94,7 @@
     "pushUpdates": "Push updates to the document",
     "redo": "Redo",
     "savePalette": "Save UI Color Palette",
+    "sharePalette": "Share palette",
     "simulatePalette": "Simulate on selection",
     "simulateSelectionHelper": "Apply the nearest palette colors to the selected layers",
     "sourceColorsNumber": "{count, plural, one {1 source color} other {# source colors} =0 {No source color}}",
@@ -1403,6 +1405,11 @@
       "description": "A top analytics platform for tracking and understanding user interactions",
       "name": "Mixpanel"
     }
+  },
+  "view": {
+    "createFromPalette": "Create from this palette",
+    "madeWith": "Made with UI Color Palette",
+    "unavailable": "This palette is not available."
   },
   "warning": {
     "emptySelection": "Select at least one layer to simulate the palette on",
