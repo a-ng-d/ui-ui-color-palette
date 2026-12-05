@@ -177,8 +177,21 @@ export default class ColorWheel extends PureComponent<
     }
   }
 
+  // Handlers
+  baseColorHandler = (e: Event) => {
+    const value = (e.target as HTMLInputElement).value
+    const code = value.indexOf('#') === -1 ? '#' + value : value
+
+    if (!/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/i.test(code)) return
+
+    const rgb = chroma(code).rgb()
+    if (chroma(rgb).hex() === chroma(this.state.baseColor).hex()) return
+
+    this.setState({ baseColor: rgb as Channel })
+  }
+
   // Direct Actions
-  onCreatePalette = (sourceColors: Array<SourceColorConfiguration>) => {
+  onCreatePalette =(sourceColors: Array<SourceColorConfiguration>) => {
     this.setState({
       isActionLoading: true,
     })
@@ -309,18 +322,11 @@ export default class ColorWheel extends PureComponent<
                         <Input
                           id="color-harmony-base-color"
                           type="COLOR"
-                          value={chroma([
-                            0.533 * 255,
-                            0.921 * 255,
-                            0.976 * 255,
-                          ]).hex()}
+                          value={chroma(this.state.baseColor).hex()}
                           isNew={this.features.WHEEL_BASE.isNew()}
-                          onPick={(e) => {
-                            const value = (e.target as HTMLInputElement).value
-                            const rgb = chroma(value).rgb()
-
-                            this.setState({ baseColor: rgb as Channel })
-                          }}
+                          onPick={this.baseColorHandler}
+                          onBlur={this.baseColorHandler}
+                          onValid={this.baseColorHandler}
                         />
                       </FormItem>
                     </Feature>
