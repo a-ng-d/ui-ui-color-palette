@@ -235,6 +235,8 @@ export default class Pricing extends PureComponent<PricingProps, PricingState> {
       'dev_vscode',
       'buzz',
       'sketch',
+      'penpot',
+      'framer',
     ].includes(this.props.editor)
 
     if (shouldOpenInBrowser && url) {
