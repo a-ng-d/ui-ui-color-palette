@@ -1,11 +1,12 @@
 import { AiColorPalette, AiUsage } from './types'
 
-// Characters of the instruction the API wraps around the prompt, for estimates
-export const PROMPT_OVERHEAD_CHARS = 80
+// Characters of the agent instructions sent with the prompt (≈ 445 tokens),
+// for estimates
+export const PROMPT_OVERHEAD_CHARS = 1780
 export const MAX_PROMPT_LENGTH = 2000
 
 // Slightly above the API own timeout, so that its error comes first
-const REQUEST_TIMEOUT_MS = 35000
+const REQUEST_TIMEOUT_MS = 65000
 
 const generateColors = async (
   apiUrl: string,

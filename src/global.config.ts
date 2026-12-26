@@ -408,7 +408,7 @@ const globalConfig: Config = {
       previewHexCopy: { units: { color: 2 } },
       aiColorsGenerate: {
         units: {},
-        tokens: { tokensPerCredit: 40, outputTokenWeight: 4 },
+        tokens: { tokensPerCredit: 60, outputTokenWeight: 4 },
       },
     },
     storeProWeekId: '20d1df96-8052-47de-bf62-36b412c35885',
