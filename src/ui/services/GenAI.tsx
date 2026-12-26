@@ -260,7 +260,6 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
     )
   }
 
-  // Shared by the button and the keyboard shortcut
   generatePalette = async () => {
     if (
       this.state.isRequestProcessing ||
