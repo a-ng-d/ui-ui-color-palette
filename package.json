@@ -65,9 +65,9 @@
       "types": "./dist/types/external/license/index.d.ts",
       "default": "./src/external/license/index.ts"
     },
-    "./external/mistral": {
-      "types": "./dist/types/external/mistral/index.d.ts",
-      "default": "./src/external/mistral/index.ts"
+    "./external/ai": {
+      "types": "./dist/types/external/ai/index.d.ts",
+      "default": "./src/external/ai/index.ts"
     },
     "./external/monitoring": {
       "types": "./dist/types/external/monitoring/index.d.ts",
@@ -170,7 +170,6 @@
     "vitest": "^5.1.0"
   },
   "dependencies": {
-    "@mistralai/mistralai": "^1.10.0",
     "@nanostores/preact": "^0.5.2",
     "@polar-sh/checkout": "^0.2.0",
     "@polar-sh/sdk": "^0.47.0",

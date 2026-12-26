@@ -41,7 +41,12 @@ import {
   trackActionEvent,
   trackImportEvent,
 } from '../../external/tracking/eventsTracker'
-import { getMistral, MistralColorPalette } from '../../external/mistral'
+import {
+  AiColorPalette,
+  generateColors,
+  MAX_PROMPT_LENGTH,
+  PROMPT_OVERHEAD_CHARS,
+} from '../../external/ai'
 import { ConfigContextType } from '../../config/ConfigContext'
 import type { Dispatch } from 'preact/hooks'
 
@@ -56,7 +61,7 @@ interface GenAiState {
   isRequestProcessing: boolean
   isActionLoading?: boolean
   error: string | null
-  generatedPalette: MistralColorPalette | null
+  generatedPalette: AiColorPalette | null
   previewPrompt: string | null
 }
 
@@ -198,11 +203,27 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
   estimate = (): number =>
     estimateMeteredCost(
       this.props.config.plan.meters.aiColorsGenerate,
-      estimateAiUsage(
-        this.state.prompt.length,
-        getMistral()?.getPromptOverhead() ?? 0
+      estimateAiUsage(this.state.prompt.length, PROMPT_OVERHEAD_CHARS)
+    )
+
+  private get isAiAvailable(): boolean {
+    return (
+      this.props.config.env.isMistralAiEnabled &&
+      Boolean(this.props.config.urls.apiUrl)
+    )
+  }
+
+  private get isGenerationBlocked(): boolean {
+    return (
+      this.features.GEN_REQUEST.isBlocked() ||
+      isCreditsExhausted(
+        this.props.config,
+        this.props.planStatus,
+        this.props.creditsCount,
+        this.estimate()
       )
     )
+  }
 
   // Handlers
   handlePromptChange = (e: Event) => {
@@ -222,20 +243,42 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
     this.setState({ previewPrompt: null })
   }
 
-  generatePalette = async () => {
-    const mistralClient = getMistral()
+  onGenerationBlocked = () => {
+    const isTrial =
+      this.props.config.plan.isTrialEnabled &&
+      this.props.trialStatus !== 'EXPIRED'
+    sendPluginMessage(
+      {
+        pluginMessage: isTrial
+          ? { type: 'GET_TRIAL' }
+          : {
+              type: 'GET_PRO',
+              data: { origin: 'GEN_REQUEST' },
+            },
+      },
+      '*'
+    )
+  }
 
-    if (!mistralClient) {
-      this.setState({
-        error: this.props.t('error.unavailableAi'),
-      })
+  // Shared by the button and the keyboard shortcut
+  generatePalette = async () => {
+    if (
+      this.state.isRequestProcessing ||
+      !this.isAiAvailable ||
+      this.state.prompt.trim() === ''
+    )
+      return
+
+    if (this.isGenerationBlocked) {
+      this.onGenerationBlocked()
       return
     }
 
     this.setState({ isRequestProcessing: true, error: null })
 
     try {
-      const { palette, usage } = await mistralClient.generateColorPalette(
+      const { palette, usage } = await generateColors(
+        this.props.config.urls.apiUrl,
         this.state.prompt
       )
 
@@ -261,8 +304,8 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
     }
   }
 
-  convertMistralToSourceColors = (
-    palette: MistralColorPalette
+  convertAiToSourceColors = (
+    palette: AiColorPalette
   ): Array<SourceColorConfiguration> => {
     const colors: Array<SourceColorConfiguration> = []
 
@@ -295,7 +338,7 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
     ]
 
     colorTypes.forEach((colorType) => {
-      const color = palette[colorType.key as keyof MistralColorPalette]
+      const color = palette[colorType.key as keyof AiColorPalette]
       colors.push({
         name: `${colorType.displayKey}${this.props.t('separator')}${color.name}`,
         rgb: {
@@ -359,7 +402,7 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
   onUsePalette = () => {
     if (!this.state.generatedPalette) return
 
-    const sourceColors = this.convertMistralToSourceColors(
+    const sourceColors = this.convertAiToSourceColors(
       this.state.generatedPalette
     )
 
@@ -506,9 +549,7 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
             >
               <PalettePreview
                 colors={setPreviewPalette(
-                  this.convertMistralToSourceColors(
-                    this.state.generatedPalette
-                  ),
+                  this.convertAiToSourceColors(this.state.generatedPalette),
                   this.palette.get()
                 )}
               />
@@ -543,8 +584,6 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
 
   // Render
   render() {
-    const mistralClient = getMistral()
-
     return (
       <Layout
         id="gen-ai"
@@ -586,6 +625,7 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
                               this.props.t('genAi.form.prompt.placeholder')
                             }
                             value={this.state.prompt}
+                            charactersLimit={MAX_PROMPT_LENGTH}
                             isGrowing
                             isAutoFocus
                             onChange={this.handlePromptChange}
@@ -594,11 +634,7 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
                                 (e.key === 'Enter' && e.ctrlKey) ||
                                 (e.key === 'Enter' && e.metaKey)
                               )
-                                if (
-                                  mistralClient &&
-                                  this.state.prompt.trim() !== ''
-                                )
-                                  this.generatePalette()
+                                this.generatePalette()
                             }}
                           />
                         </FormItem>
@@ -631,33 +667,10 @@ export default class GenAi extends PureComponent<GenAiProps, GenAiState> {
                             }
                             isLoading={this.state.isRequestProcessing}
                             isDisabled={
-                              !this.state.prompt.trim() || !mistralClient
+                              !this.state.prompt.trim() || !this.isAiAvailable
                             }
-                            isBlocked={
-                              this.features.GEN_REQUEST.isBlocked() ||
-                              isCreditsExhausted(
-                                this.props.config,
-                                this.props.planStatus,
-                                this.props.creditsCount,
-                                this.estimate()
-                              )
-                            }
-                            onBlock={() => {
-                              const isTrial =
-                                this.props.config.plan.isTrialEnabled &&
-                                this.props.trialStatus !== 'EXPIRED'
-                              sendPluginMessage(
-                                {
-                                  pluginMessage: isTrial
-                                    ? { type: 'GET_TRIAL' }
-                                    : {
-                                        type: 'GET_PRO',
-                                        data: { origin: 'GEN_REQUEST' },
-                                      },
-                                },
-                                '*'
-                              )
-                            }}
+                            isBlocked={this.isGenerationBlocked}
+                            onBlock={this.onGenerationBlocked}
                             action={this.generatePalette}
                           />
                         </FormItem>

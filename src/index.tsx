@@ -23,7 +23,6 @@ import {
   setMixpanelEnv,
 } from './external/tracking/client'
 import { initSentry } from './external/monitoring'
-import { initMistral } from './external/mistral'
 import { initNotion } from './external/cms'
 import { initSupabase } from './external/auth'
 import zh_Hans_CN from './content/translations/zh-Hans-CN.json'
@@ -43,7 +42,6 @@ const mixpanelUrl = import.meta.env.VITE_MIXPANEL_URL
 const mixpanelToken = import.meta.env.VITE_MIXPANEL_TOKEN
 const sentryDsn = import.meta.env.VITE_SENTRY_DSN
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_PUBLIC_ANON_KEY
-const mistralApiKey = import.meta.env.VITE_MISTRAL_AI_API_KEY
 const notionApiKey = import.meta.env.VITE_NOTION_API_KEY
 const tolgeeUrl = import.meta.env.VITE_TOLGEE_URL
 const tolgeeApiKey = import.meta.env.VITE_TOLGEE_API_KEY
@@ -130,9 +128,6 @@ if (globalConfig.env.isSentryEnabled && !globalConfig.env.isDev) {
 // Supabase
 if (globalConfig.env.isSupabaseEnabled)
   initSupabase(globalConfig.urls.databaseUrl, supabaseAnonKey)
-
-// Mistral AI
-if (globalConfig.env.isMistralAiEnabled) initMistral(mistralApiKey)
 
 // Notion
 if (globalConfig.env.isNotionEnabled && notionApiKey !== undefined)

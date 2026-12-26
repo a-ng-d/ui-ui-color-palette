@@ -86,6 +86,7 @@ export interface Config {
     authWorkerUrl: string
     announcementsWorkerUrl: string
     corsWorkerUrl: string
+    apiUrl: string
     databaseUrl: string
     authUrl: string
     storeApiUrl: string

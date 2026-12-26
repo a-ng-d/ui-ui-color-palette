@@ -427,6 +427,9 @@ const globalConfig: Config = {
     announcementsWorkerUrl: import.meta.env
       .VITE_ANNOUNCEMENTS_WORKER_URL as string,
     corsWorkerUrl: import.meta.env.VITE_CORS_WORKER_URL as string,
+    apiUrl:
+      (import.meta.env.VITE_API_URL as string | undefined) ??
+      'https://api.ui-color-palette.com/v1',
     databaseUrl: import.meta.env.VITE_SUPABASE_URL as string,
     authUrl: import.meta.env.VITE_AUTH_URL as string,
     storeApiUrl: import.meta.env.VITE_LEMONSQUEEZY_URL as string,
