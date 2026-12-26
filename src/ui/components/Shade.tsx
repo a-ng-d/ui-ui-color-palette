@@ -14,6 +14,12 @@ import { Button, Chip, ColorChip, Icon, layouts, Tooltip } from '@unoff/ui'
 import { resolveShadeContrast } from '../../utils/resolveShadeContrast'
 import { sendPluginMessage } from '../../utils/pluginMessage'
 import {
+  areCreditsAppliedTo,
+  isCreditsExhausted,
+} from '../../utils/meteredActions'
+import { computeMeteredCost } from '../../utils/computeMeteredCost'
+import { chargeCredits, CreditTracking } from '../../utils/chargeCredits'
+import {
   BaseProps,
   Editor,
   Mode,
@@ -21,6 +27,7 @@ import {
   ScoreFilterStatus,
   Service,
 } from '../../types/app'
+import { $creditsCount } from '../../stores/credits'
 import { trackPreviewManagementEvent } from '../../external/tracking/eventsTracker'
 import { ConfigContextType } from '../../config/ConfigContext'
 import { WithTranslationProps } from './WithTranslation'
@@ -171,9 +178,43 @@ export default class Shade extends PureComponent<ShadeProps, ShadeState> {
     )
   }
 
+  private get creditTracking(): CreditTracking {
+    return {
+      isMixpanelEnabled: this.props.config.env.isMixpanelEnabled,
+      userSessionId: this.props.userSession.userId,
+      userIdentityId: this.props.userIdentity.id,
+      planStatus: this.props.planStatus,
+      consent:
+        this.props.userConsent.find((consent) => consent.id === 'mixpanel')
+          ?.isConsented ?? false,
+    }
+  }
+
   // Direct Actions
   onCopyHex = (shouldNotify = false) => {
     if (!this.props.color) return
+
+    const cost = computeMeteredCost(
+      this.props.config.plan.meters.previewHexCopy,
+      {
+        color: 1,
+      }
+    )
+    const shouldCharge = areCreditsAppliedTo(
+      this.props.config,
+      this.props.planStatus
+    )
+
+    if (
+      shouldCharge &&
+      isCreditsExhausted(
+        this.props.config,
+        this.props.planStatus,
+        $creditsCount.get(),
+        cost
+      )
+    )
+      return this.requestHexUpgrade()
 
     try {
       const textarea = document.createElement('textarea')
@@ -223,6 +264,9 @@ export default class Shade extends PureComponent<ShadeProps, ShadeState> {
           feature: 'COPY_COLOR_HEX',
         }
       )
+
+      if (shouldCharge)
+        chargeCredits(cost, 'COPY_COLOR_HEX', this.creditTracking)
     } catch (error) {
       console.error(error)
       sendPluginMessage(

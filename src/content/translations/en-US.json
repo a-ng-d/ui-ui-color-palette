@@ -636,7 +636,8 @@
         "localStylesSync": "Sync with local styles: {rate, plural, one {# cdt} other {# cdts}} per style",
         "localTokensSync": "Sync with local tokens: {rate, plural, one {# cdt} other {# cdts}} per token",
         "localVariablesSync": "Sync with local variables: {rate, plural, one {# cdt} other {# cdts}} per variable and mode",
-        "paletteSimulate": "Apply to selection: {rate, plural, one {# cdt} other {# cdts}} per changed layer"
+        "paletteSimulate": "Apply to selection: {rate, plural, one {# cdt} other {# cdts}} per changed layer",
+        "previewHexCopy": "Copy a HEX code: {rate, plural, one {# cdt} other {# cdts}} per copy"
       },
       "renew": "Credits renew every month, next on {date}. Upgrade to /pro for unlimited credits."
     },

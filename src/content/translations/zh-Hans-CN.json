@@ -636,7 +636,8 @@
         "localStylesSync": "与本地样式同步：每个样式 {rate, plural, other {# 积分}}",
         "localTokensSync": "与本地token同步：每个 token {rate, plural, other {# 积分}}",
         "localVariablesSync": "与本地变量同步：每个变量和模式 {rate, plural, other {# 积分}}",
-        "paletteSimulate": "在所选内容上模拟：每个已更改的图层 {rate, plural, other {# 积分}}"
+        "paletteSimulate": "在所选内容上模拟：每个已更改的图层 {rate, plural, other {# 积分}}",
+        "previewHexCopy": "复制 HEX 代码：每次复制 {rate, plural, other {# 积分}}"
       },
       "renew": "积分每月更新，下次更新时间为 {date}。升级到 /pro 获得无限积分。"
     },

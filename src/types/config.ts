@@ -20,6 +20,7 @@ export type MeterKey =
   | 'documentPaletteWithProperties'
   | 'documentSheet'
   | 'paletteSimulate'
+  | 'previewHexCopy'
   | 'aiColorsGenerate'
 
 export interface Config {

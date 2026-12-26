@@ -5,6 +5,7 @@ import {
   estimateAction,
   estimateUsage,
   isCreditGatedBlocked,
+  isCreditsExhausted,
   meterFor,
 } from './meteredActions'
 
@@ -87,5 +88,17 @@ describe('document pricing by view', () => {
   it('falls back to the palette meter when the view is missing', () => {
     expect(meterFor('UPDATE_DOCUMENT')).toBe('documentPalette')
     expect(meterFor('SIMULATE_PALETTE')).toBe('paletteSimulate')
+  })
+})
+
+describe('preview HEX copy gating', () => {
+  const config = makeConfig(true)
+  it('is exhausted for an unpaid user with less than 2 credits', () => {
+    expect(isCreditsExhausted(config, 'UNPAID', 1, 2)).toBe(true)
+    expect(isCreditsExhausted(config, 'UNPAID', 0, 2)).toBe(true)
+    expect(isCreditsExhausted(config, 'UNPAID', 2, 2)).toBe(false)
+  })
+  it('never exhausts a paid user', () => {
+    expect(isCreditsExhausted(config, 'PAID', 0, 2)).toBe(false)
   })
 })

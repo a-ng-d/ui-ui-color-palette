@@ -636,7 +636,8 @@
         "localStylesSync": "ローカルスタイルと同期：スタイルごとに{rate, plural, other {# cdts}}",
         "localTokensSync": "ローカルトークンと同期：トークンごとに{rate, plural, other {# cdts}}",
         "localVariablesSync": "ローカル変数と同期：変数・モードごとに{rate, plural, other {# cdts}}",
-        "paletteSimulate": "選択範囲でシミュレート：変更されたレイヤーごとに{rate, plural, other {# cdts}}"
+        "paletteSimulate": "選択範囲でシミュレート：変更されたレイヤーごとに{rate, plural, other {# cdts}}",
+        "previewHexCopy": "HEXコードのコピー：1回のコピーにつき{rate, plural, other {# cdts}}"
       },
       "renew": "クレジットは毎月更新されます（次回：{date}）。無制限のクレジットには/proにアップグレードしてください。"
     },

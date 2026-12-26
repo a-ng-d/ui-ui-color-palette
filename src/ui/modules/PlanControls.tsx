@@ -138,6 +138,13 @@ export default class PlanControls extends PureComponent<PlanControlsProps, PlanC
       currentService: service,
       currentEditor: editor,
     }),
+    PREVIEW_SHADE_HEX: new FeatureStatus({
+      features: config.features,
+      featureName: 'PREVIEW_SHADE_HEX',
+      planStatus: planStatus,
+      currentService: service,
+      currentEditor: editor,
+    }),
     VIEWS_PALETTE: new FeatureStatus({
       features: config.features,
       featureName: 'VIEWS_PALETTE',
@@ -282,6 +289,9 @@ export default class PlanControls extends PureComponent<PlanControlsProps, PlanC
           )}
           {this.features.SIMULATE_PALETTE.isActive() && (
             <li>{this.meterRule('paletteSimulate')}</li>
+          )}
+          {this.features.PREVIEW_SHADE_HEX.isActive() && (
+            <li>{this.meterRule('previewHexCopy')}</li>
           )}
         </ul>
         <p>

@@ -102,3 +102,10 @@ describe('token metering', () => {
     ).toBe(3)
   })
 })
+
+describe('preview HEX copy meter', () => {
+  const meter: Meter = { units: { color: 2 } }
+  it('charges 2 credits per copied color', () => {
+    expect(computeMeteredCost(meter, { color: 1 })).toBe(2)
+  })
+})

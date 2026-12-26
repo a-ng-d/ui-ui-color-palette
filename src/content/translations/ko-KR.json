@@ -636,7 +636,8 @@
         "localStylesSync": "로컬 스타일과 동기화: 스타일당 {rate, plural, other {# cdts}}",
         "localTokensSync": "로컬 토큰과 동기화: 토큰당 {rate, plural, other {# cdts}}",
         "localVariablesSync": "로컬 변수와 동기화: 변수 및 모드당 {rate, plural, other {# cdts}}",
-        "paletteSimulate": "선택 항목에 시뮬레이션: 변경된 레이어당 {rate, plural, other {# cdts}}"
+        "paletteSimulate": "선택 항목에 시뮬레이션: 변경된 레이어당 {rate, plural, other {# cdts}}",
+        "previewHexCopy": "HEX 코드 복사: 복사당 {rate, plural, other {# cdts}}"
       },
       "renew": "크레딧은 매월 갱신되며, 다음 갱신일은 {date}입니다. 무제한 크레딧은 /pro로 업그레이드하세요."
     },

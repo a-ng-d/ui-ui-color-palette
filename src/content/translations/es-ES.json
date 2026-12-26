@@ -636,7 +636,8 @@
         "localStylesSync": "Sincronizar con estilos locales: {rate, plural, one {# cdt} other {# cdts}} por estilo",
         "localTokensSync": "Sincronizar con tokens locales: {rate, plural, one {# cdt} other {# cdts}} por token",
         "localVariablesSync": "Sincronizar con variables locales: {rate, plural, one {# cdt} other {# cdts}} por variable y modo",
-        "paletteSimulate": "Simular en la selección: {rate, plural, one {# cdt} other {# cdts}} por capa modificada"
+        "paletteSimulate": "Simular en la selección: {rate, plural, one {# cdt} other {# cdts}} por capa modificada",
+        "previewHexCopy": "Copiar un código HEX: {rate, plural, one {# cdt} other {# cdts}} por copia"
       },
       "renew": "Los créditos se renuevan cada mes, el próximo el {date}. Actualiza a /pro para créditos ilimitados."
     },
